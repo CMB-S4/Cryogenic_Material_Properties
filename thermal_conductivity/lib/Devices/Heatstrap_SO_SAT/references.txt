@@ -1,0 +1,11 @@
+Fits:
+1. Heatstrap_SO_SAT_data: Data Fit (see references for included data)
+
+--------------------------------
+
+Data Sets:
+1. SO_SAT.csv:
+   Title        : The Simons Observatory: A Novel Design for Heat Strap at Sub-KelvinTemperatures
+   Author(s)    : Orlowski-Scherer J. et al.
+   Journal/Year : arXiv:2611.26698 (2026)
+

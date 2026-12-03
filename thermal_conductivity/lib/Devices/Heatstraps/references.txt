@@ -1,0 +1,16 @@
+Fits:
+1. Heatstraps_data: Data Fit (see references for included data)
+
+--------------------------------
+
+Data Sets:
+1. TAI_Unmodified.csv:
+   Title        : The Simons Observatory: A Novel Design for Heat Strap at Sub-KelvinTemperatures
+   Author(s)    : Orlowski-Scherer J. et al.
+   Journal/Year : arXiv:2611.26698 (2026)
+
+2. SO_SAT.csv:
+   Title        : The Simons Observatory: A Novel Design for Heat Strap at Sub-KelvinTemperatures
+   Author(s)    : Orlowski-Scherer J. et al.
+   Journal/Year : arXiv:2611.26698 (2026)
+
