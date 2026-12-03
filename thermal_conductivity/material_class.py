@@ -51,7 +51,11 @@ class Material:
             force_update (bool, optional): Whether to force update the material. Defaults to False.
 
         """
-        self.name = name
+        if "/" in name:
+            self.name = os.path.split(name)[1]
+        else:
+            self.name = name
+        self.full_name = name
         self.folder = "lib" + os.sep + name  #
         folder_path = os.path.join(this_dir, "lib", name)
 
@@ -62,7 +66,7 @@ class Material:
                 material = pickle.load(f)
                 self.__dict__.update(material.__dict__)
             # print(f"Loaded existing material: {self.name}")
-            self.folder = "lib" + os.sep + name  # os.path.join(this_dir, "lib", name)
+            self.folder = os.path.join("lib", self.full_name)  # os.path.join(this_dir, "lib", name)
             self.data_folder = os.path.join(self.folder, "RAW")
             self.plot_folder = os.path.join(self.folder, "PLOTS")
             if not os.path.exists(self.plot_folder):
@@ -76,14 +80,15 @@ class Material:
             self.parent = parent
             self.fit_type = fit_type
             self.fits = []
+
             if os.path.exists(self.data_folder) and os.listdir(self.data_folder) != []:
+                print("CHECKPOINT 85", self.data_folder)
                 self.data_classes = self.get_data()[1]
                 included_data = [
                     ds.data for ds in self.data_classes.values() if ds.include
                 ]
                 all_data = np.vstack(included_data)
                 self.temp_range = (min(all_data[:, 0]), max(all_data[:, 0]))
-
                 try:
                     fit_param, fit_cov = self.fit_data()
                     self.raw_fit_params = fit_param
@@ -97,7 +102,6 @@ class Material:
                 self.temp_range = None
                 self.raw_fit_params = None
                 self.raw_fit_cov = None
-
             room_temp_file = os.path.join(self.folder, "room_temperature.yaml")
             if os.path.exists(room_temp_file):
                 with open(room_temp_file, "r") as file:
@@ -109,7 +113,6 @@ class Material:
                 self.room_temp_tuple = None
         if len(self.fits) > 0:
             self.interpolate_function = self.interpolate(preferred_fit=None)
-
         # If it has a parent
         # We want to copy any raw data files to the parent folder
         # And also copy any fits we have to the parent material
@@ -141,6 +144,7 @@ class Material:
                             # print(f"Copying {src} to {dst}")
                             # shutil.copy(src, dst)
             # Now we want to see if the parent already has a class pickle file
+            '''
             parent_pickle = os.path.join(parent_folder, "material.pkl")
             if os.path.exists(parent_pickle):
                 parent_class = pickle.load(open(parent_pickle, "rb"))
@@ -177,6 +181,7 @@ class Material:
             with open(parent_pickle, "wb") as f:
                 pickle.dump(parent_class, f)
             # print(f"Updating data to parent material: {self.parent}")
+            '''
 
     def get_data(self):
         """Get the data for the material.
@@ -459,7 +464,7 @@ class Material:
 
         # create an interpolation function
         interp_func = interp1d(Ts, ks, bounds_error=False)
-        interp_pkl = os.path.join(this_dir, "lib", self.name, "interpolation.pkl")
+        interp_pkl = os.path.join(this_dir, "lib", self.full_name, "interpolation.pkl")
         with open(interp_pkl, "wb") as f:
             pickle.dump(interp_func, f)
         return interp_func

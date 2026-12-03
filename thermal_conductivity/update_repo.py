@@ -36,7 +36,13 @@ def main(mat_list=None):
             for d in os.listdir(lib_folder)
             if os.path.isdir(os.path.join(lib_folder, d))
         ]
-
+        # Add the devices
+        devices = [
+            os.path.join("Devices", d)
+            for d in os.listdir(os.path.join(lib_folder, "Devices"))
+            if os.path.isdir(os.path.join(lib_folder, "Devices", d))
+        ]
+        mat_list = mat_list + devices
     parent_list = []
     # First pass: update all materials and copy raw data to parents
     for material in tqdm(
@@ -48,25 +54,31 @@ def main(mat_list=None):
         colour="blue",
         ascii=" >",
     ):
+        print(mat_list, material, os.path.join(this_dir, "lib", material, "material.pkl"))
         try:
-            # print(f"\nUpdating material: {material}")
-            mat = Material(material, force_update=False)
+            # Search to see if there is already a Material Pickle file:
+            # If it exists, assume we don't want to overwrite things that are already there
+            if os.path.exists(os.path.join(this_dir, "lib", material, "material.pkl")):
+                mat = Material(material, force_update=False)
+            else:
+                # If it doesn't exist, then do a force update
+                # This is likely a new parent material and we want it to include the data
+                print("\nforcing update")
+                mat = Material(material, force_update=True)
             if mat.parent is not None and mat.parent not in parent_list:
                 parent_list.append(mat.parent)
                 mat_list.append(mat.parent)  # Ensure parent materials are also updated
             if len(mat.fits) != 0:
                 # Plot the data
-                mat.plot_data()
-                plt.savefig(os.path.join(mat.plot_folder, f"{mat.name}_data.png"), dpi=300, bbox_inches="tight")
-                plt.close()
+                if len(mat.data_classes) != 0:
+                    mat.plot_data()
+                    plt.savefig(os.path.join(mat.plot_folder, f"{mat.name}_data.png"), dpi=300, bbox_inches="tight")
+                    plt.close()
 
-                # Plot the fits
-                mat.plot_data_fit()
-                # x_plot = np.logspace(np.log10(mat.temp_range[0]), np.log10(mat.temp_range[1]), 100)
-                # y_plot_low = Nppoly(x_plot, *mat.fits[0].parameters[:(np.size(mat.fits[0].parameters)-1)//2])
-                # plt.plot(x_plot, y_plot_low, label="Low T Fit", color="orange")
-                plt.savefig(os.path.join(mat.plot_folder, f"{mat.name}_fits.png"), dpi=300, bbox_inches="tight")
-                plt.close()
+                    # Plot the fits
+                    mat.plot_data_fit()
+                    plt.savefig(os.path.join(mat.plot_folder, f"{mat.name}_fits.png"), dpi=300, bbox_inches="tight")
+                    plt.close()
 
                 # Plot the interpolation
                 mat.plot_interpolation()
@@ -133,19 +145,22 @@ def main(mat_list=None):
     compilation_fits = []
     curated_comp_fits = []
     for material in mat_list:
-        # Load the material from the pickle file
-        with open(os.path.join(lib_folder, material, "material.pkl"), "rb") as f:
-            mat = pickle.load(f)
-        if len(mat.fits) == 0:
-            print(
-                f"Material {material} has no fits, skipping compilation file creation."
-            )
-            continue
-        # Find the fit with the largest temperature range
-        best_fit = max(mat.fits, key=lambda fit: fit.range[1] - fit.range[0])
-        compilation_fits.append(best_fit)
-        if material in curated_mat_list:
-            curated_comp_fits.append(best_fit)
+        try:
+            # Load the material from the pickle file
+            with open(os.path.join(lib_folder, material, "material.pkl"), "rb") as f:
+                mat = pickle.load(f)
+            if len(mat.fits) == 0:
+                print(
+                    f"Material {material} has no fits, skipping compilation file creation."
+                )
+                continue
+            # Find the fit with the largest temperature range
+            best_fit = max(mat.fits, key=lambda fit: fit.range[1] - fit.range[0])
+            compilation_fits.append(best_fit)
+            if material in curated_mat_list:
+                curated_comp_fits.append(best_fit)
+        except FileNotFoundError:
+            print(f"Material : '{material}' is missing a Material class pickle file. If this material is a parent folder then this can likely be ignored.")
     # Save the compilation fits to a csv
     # remove old compilation files
     all_files = os.listdir(os.path.dirname(this_dir))
