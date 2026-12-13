@@ -11,6 +11,10 @@ from astropy import constants as const
 # from inspect import signature
 
 this_dir = os.path.dirname(os.path.abspath(__file__))
+# Repository root. All material paths are defined relative to this, so nothing
+# machine-specific (or cwd-specific) is ever stored in a pickle.
+repo_root = os.path.dirname(this_dir)
+lib_rel = os.path.join("thermal_conductivity","lib")  # library location relative to repo_root
 # Add this directory to the system path to allow imports
 if this_dir not in sys.path:
     sys.path.append(this_dir)
@@ -39,6 +43,41 @@ class Material:
         interpolate_function (function): Interpolation function for thermal conductivity based on fits.
     """
 
+    # Path attributes are derived at runtime from the repo root and the material's
+    # name, so they are always valid on this machine and never pickled.
+    _PATH_ATTRS = ("folder", "data_folder", "plot_folder")
+
+    @property
+    def rel_folder(self):
+        """Material folder relative to the repo root (POSIX style, machine independent)."""
+        return os.path.join(lib_rel,self.full_name)
+
+    @property
+    def folder(self):
+        """Absolute path to the material's folder on this machine."""
+        return os.path.join(repo_root, *self.rel_folder.split("/"))
+
+    @property
+    def data_folder(self):
+        """Absolute path to the material's RAW data folder."""
+        return os.path.join(self.folder, "RAW")
+
+    @property
+    def plot_folder(self):
+        """Absolute path to the material's PLOTS folder."""
+        return os.path.join(self.folder, "PLOTS")
+
+    def __getstate__(self):
+        state = self.__dict__.copy()
+        for attr in self._PATH_ATTRS:
+            state.pop(attr, None)
+        return state
+
+    def __setstate__(self, state):
+        # Drop any stale absolute/relative paths stored in older pickles
+        state = {k: v for k, v in state.items() if k not in self._PATH_ATTRS}
+        self.__dict__.update(state)
+
     def __init__(
         self, name, parent: str = None, fit_type="loglog", force_update: bool = False
     ):
@@ -56,25 +95,17 @@ class Material:
         else:
             self.name = name
         self.full_name = name
-        self.folder = "lib" + os.sep + name  #
-        folder_path = os.path.join(this_dir, "lib", name)
 
         # If the folder exists and contains a pickle file with the class already stored then load it
         pickle_file = os.path.join(self.folder, "material.pkl")
         if os.path.exists(pickle_file) and not force_update: # If the material pickle exists and we aren't forcing an update, load it
             with open(pickle_file, "rb") as f:
                 material = pickle.load(f)
-                self.__dict__.update(material.__dict__)
-            # print(f"Loaded existing material: {self.name}")
-            self.folder = os.path.join("lib", self.full_name)  # os.path.join(this_dir, "lib", name)
-            self.data_folder = os.path.join(self.folder, "RAW")
-            self.plot_folder = os.path.join(self.folder, "PLOTS")
+                self.__dict__.update(material.__getstate__())
             if not os.path.exists(self.plot_folder):
                 os.mkdir(self.plot_folder)
         # If the material pickle doesn't exist (or we are forcing an update), then create the material from scratch
         else:
-            self.data_folder = os.path.join(self.folder, "RAW")
-            self.plot_folder = os.path.join(self.folder, "PLOTS")
             if not os.path.exists(self.plot_folder):
                 os.mkdir(self.plot_folder)
             self.parent = parent
@@ -117,7 +148,7 @@ class Material:
         # We want to copy any raw data files to the parent folder
         # And also copy any fits we have to the parent material
         if self.parent is not None:
-            parent_folder = os.path.join(this_dir, "lib", self.parent)
+            parent_folder = os.path.join(repo_root, *lib_rel.split("/"), self.parent)
             if not os.path.exists(parent_folder):
                 os.mkdir(parent_folder)
 
@@ -464,7 +495,7 @@ class Material:
 
         # create an interpolation function
         interp_func = interp1d(Ts, ks, bounds_error=False)
-        interp_pkl = os.path.join(this_dir, "lib", self.full_name, "interpolation.pkl")
+        interp_pkl = os.path.join(self.folder, "interpolation.pkl")
         with open(interp_pkl, "wb") as f:
             pickle.dump(interp_func, f)
         return interp_func
