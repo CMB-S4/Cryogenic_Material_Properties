@@ -1,4 +1,4 @@
 Fits:
-1. Graphite_2020_Kellaris_2014: No reference available.
+1. Graphite_2020_Kellaris_2014: Sub-Kelvin Thermal Conductivity and Radioactivity of Some Useful Materials in Low Background Cryogenic Experiments, Kellaris et al., (Journal of Low Temperature Physics Vol. 176 pp. 201–208) 2014
 
 --------------------------------

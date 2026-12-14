@@ -1,5 +1,5 @@
 Fits:
-1. CuNi_Coax_NIST: No reference available.
-2. CuNi_Coax_NIST: No reference available.
+1. CuNi_Coax_NIST: NIST
+2. CuNi_Coax_NIST: NIST
 
 --------------------------------

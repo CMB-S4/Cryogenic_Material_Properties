@@ -1,5 +1,11 @@
 Fits:
 1. Heatstraps_data: Data Fit (see references for included data)
+2. Heatstrap_UPennPrototypeC_data: Data Fit (see references for included data)
+3. Heatstrap_TAI_welded_data: Data Fit (see references for included data)
+4. Heatstrap_TAI_Unmodified_data: Data Fit (see references for included data)
+5. Heatstrap_UPennPrototypeA_data: Data Fit (see references for included data)
+6. Heatstrap_SO_SAT_data: Data Fit (see references for included data)
+7. Heatstrap_UPennPrototypeB_data: Data Fit (see references for included data)
 
 --------------------------------
 
@@ -9,7 +15,27 @@ Data Sets:
    Author(s)    : Orlowski-Scherer J. et al.
    Journal/Year : arXiv:2611.26698 (2026)
 
-2. SO_SAT.csv:
+2. UPenn_PrototypeB.csv:
+   Title        : The Simons Observatory: A Novel Design for Heat Strap at Sub-KelvinTemperatures
+   Author(s)    : Orlowski-Scherer J. et al.
+   Journal/Year : arXiv:2611.26698 (2026)
+
+3. UPenn_PrototypeA.csv:
+   Title        : The Simons Observatory: A Novel Design for Heat Strap at Sub-KelvinTemperatures
+   Author(s)    : Orlowski-Scherer J. et al.
+   Journal/Year : arXiv:2611.26698 (2026)
+
+4. UPenn_PrototypeC.csv:
+   Title        : The Simons Observatory: A Novel Design for Heat Strap at Sub-KelvinTemperatures
+   Author(s)    : Orlowski-Scherer J. et al.
+   Journal/Year : arXiv:2611.26698 (2026)
+
+5. TAI_Welded.csv:
+   Title        : The Simons Observatory: A Novel Design for Heat Strap at Sub-KelvinTemperatures
+   Author(s)    : Orlowski-Scherer J. et al.
+   Journal/Year : arXiv:2611.26698 (2026)
+
+6. SO_SAT.csv:
    Title        : The Simons Observatory: A Novel Design for Heat Strap at Sub-KelvinTemperatures
    Author(s)    : Orlowski-Scherer J. et al.
    Journal/Year : arXiv:2611.26698 (2026)

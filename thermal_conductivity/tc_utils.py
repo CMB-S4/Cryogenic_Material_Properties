@@ -16,11 +16,19 @@ from fit_types import get_func_name
 def get_materials_list() -> list:
     """
     Description : Retrieves a list of all materials available in the materials library.
+        A material is any folder (at any depth) under the library that contains a
+        material.pkl file, so materials in subfolders such as Devices are included.
     Returns:
-        materials (list): List of material names.
+        materials (list): Sorted list of material names, relative to the library folder
+            and using "/" separators (e.g. "Aluminum", "Devices/Heatstrap_SO_SAT").
+            These names can be passed directly to get_material.
     """
-    materials = [folder for folder in os.listdir(path_to_mat_lib) if os.path.isdir(os.path.join(path_to_mat_lib, folder))]
-    return materials
+    materials = []
+    for root, dirs, files in os.walk(path_to_mat_lib):
+        if "material.pkl" in files:
+            rel = os.path.relpath(root, path_to_mat_lib)
+            materials.append(rel.replace(os.sep, "/"))
+    return sorted(materials)
 
 def get_material(mat: str) -> Material:
     """

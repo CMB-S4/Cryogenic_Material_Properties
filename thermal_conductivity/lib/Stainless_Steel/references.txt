@@ -5,8 +5,8 @@ Fits:
 4. Stainless_Steel_304L_NIST: NIST Cryogenic Material Database
 5. Stainless_Steel_310_NIST: NIST Cryogenic Material Database
 6. Stainless_Steel_316_NIST: NIST Cryogenic Material Database
-7. Stainless_Steel_310_data: No reference available.
-8. Stainless_Steel_321_data: No reference available.
+7. Stainless_Steel_310_data: Data Fit (see references for included data)
+8. Stainless_Steel_321_data: Data Fit (see references for included data)
 
 --------------------------------
 

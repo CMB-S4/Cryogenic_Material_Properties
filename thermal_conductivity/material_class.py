@@ -508,10 +508,22 @@ class Material:
             return
         included_data = [ds.data for ds in self.data_classes.values() if ds.include]
         # concatenate the data from all files
+        cmap = plt.get_cmap("tab10")
+        # Markers that support a hollow (unfilled) face. 12 markers vs 10 colors
+        # means each (color, marker) pair is unique for the first 60 datasets.
+        markers = ["o", "s", "^", "v", "D", "P", "X", "*", "<", ">", "p", "h"]
+        i = 0
         for dataclass in self.data_classes.values():
             if dataclass.include:
                 data = dataclass.data
-                plt.scatter(data[:, 0], data[:, 1], label=dataclass.name)
+                # Hollow markers: no face color, edge color cycles through tab10
+                plt.scatter(data[:, 0], data[:, 1],
+                            marker=markers[i % len(markers)],
+                            facecolors="none",
+                            edgecolors=[cmap(i % 10)],
+                            label=dataclass.name
+                            )
+                i += 1
 
         # all_data = np.vstack(included_data)
         # x = all_data[:, 0]
@@ -525,7 +537,7 @@ class Material:
         plt.xticks(fontsize=15)
         plt.yticks(fontsize=15)
         plt.title(f"Data for {self.name}", fontsize=15)
-        plt.legend(fontsize=15)
+        plt.legend(fontsize=15, loc="center left", bbox_to_anchor=(1.02, 0.5))
         return
 
     def plot_data_fit(self):
@@ -549,7 +561,7 @@ class Material:
         self.plot_data()
         plt.xticks(fontsize=15)
         plt.yticks(fontsize=15)
-        plt.legend()
+        plt.legend(loc="center left", bbox_to_anchor=(1.02, 0.5))
         return
 
     def plot_interpolation(self, loglog=True):
@@ -575,14 +587,19 @@ class Material:
             plt.ylabel(r"Thermal Conductivity : $\kappa$ [W/m/K]", fontsize=15)
             if self.data_classes is not None:
                 self.plot_data()
-            plt.legend()
+            plt.legend(loc="center left", bbox_to_anchor=(1.02, 0.5))
             return
         else:
             return
 
-    def plot_all_fits(self, loglog=True):
+    def plot_all_fits(self, loglog=True, data=False):
         """
         Plot all the available fits for the material.
+
+        Args:
+            loglog (bool): Use log-log axes. Defaults to True.
+            data (bool): If True, also plot the experimental data on top of the fits
+                using plot_data. Defaults to False.
         """
         fig, ax = plt.subplots()
 
@@ -609,6 +626,13 @@ class Material:
             ax.plot(
                 x_range_plot, y_fit, color="gray", linestyle=":", label="Interpolation"
             )
+        if data and self.data_classes is not None:
+            plt.sca(ax)
+            n_lines = len(ax.collections)
+            self.plot_data(loglog=loglog)
+            ax.set_title("")  # plot_data adds a title; keep this plot title-free
+            for coll in ax.collections[n_lines:]:
+                coll.set_zorder(3)  # draw data above the fit lines
         if loglog:
             ax.set_xscale("log")
             ax.set_yscale("log")
@@ -616,7 +640,7 @@ class Material:
         ax.tick_params(axis='both', which='major', labelsize=15)
         ax.set_xlabel("T [K]", fontsize=15)
         ax.set_ylabel(r"Thermal Conductivity : $\kappa$ [W/m/K]", fontsize=15)
-        ax.legend()
+        ax.legend(loc="center left", bbox_to_anchor=(1.02, 0.5))
         return fig, ax
 
     def save_fits(self):

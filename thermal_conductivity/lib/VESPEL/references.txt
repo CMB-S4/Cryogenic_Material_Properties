@@ -1,8 +1,8 @@
 Fits:
 1. VESPEL_data: Data Fit (see references for included data)
-2. VESPEL_SP22_Kellaris_2014: No reference available.
-3. VESPEL_SCP5000_Kellaris_2014: No reference available.
-4. VESPEL_SCP5050_Kellaris_2014: No reference available.
+2. VESPEL_SP22_Kellaris_2014: Sub-Kelvin Thermal Conductivity and Radioactivity of Some Useful Materials in Low Background Cryogenic Experiments, Kellaris et al., (Journal of Low Temperature Physics Vol. 176 pp. 201–208) 2014
+3. VESPEL_SCP5000_Kellaris_2014: Sub-Kelvin Thermal Conductivity and Radioactivity of Some Useful Materials in Low Background Cryogenic Experiments, Kellaris et al., (Journal of Low Temperature Physics Vol. 176 pp. 201–208) 2014
+4. VESPEL_SCP5050_Kellaris_2014: Sub-Kelvin Thermal Conductivity and Radioactivity of Some Useful Materials in Low Background Cryogenic Experiments, Kellaris et al., (Journal of Low Temperature Physics Vol. 176 pp. 201–208) 2014
 
 --------------------------------
 

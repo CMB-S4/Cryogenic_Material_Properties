@@ -1,0 +1,9 @@
+numpy
+matplotlib
+astropy
+pandas
+mpi4py
+plotly
+tqdm
+scipy
+pyyaml

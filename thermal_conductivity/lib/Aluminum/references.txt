@@ -4,12 +4,13 @@ Fits:
 3. Aluminum_3003F_NIST: NIST Cryogenic Material Database
 4. Aluminum_5083O_NIST: NIST Cryogenic Material Database
 5. Aluminum_6061T6_NIST: NIST Cryogenic Material Database
-6. Aluminum_6061T6_Sauvage: No reference available.
+6. Aluminum_6061T6_Sauvage: ['Development of a Closed-Cycle Dilution Refrigerator forfuture cosmological missions'
+ 'Valentin Sauvage' '2023']
 7. Aluminum_6063T5_NIST: NIST Cryogenic Material Database
 8. Aluminum_data: Data Fit (see references for included data)
-9. Aluminum_1100H14_data: No reference available.
-10. Aluminum_1100O_data: No reference available.
-11. Aluminum_6061T6_data: No reference available.
+9. Aluminum_1100H14_data: Data Fit (see references for included data)
+10. Aluminum_1100O_data: Data Fit (see references for included data)
+11. Aluminum_6061T6_data: Data Fit (see references for included data)
 
 --------------------------------
 
