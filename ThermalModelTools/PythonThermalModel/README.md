@@ -1,6 +1,7 @@
-This folder contains the necessary scripts for building the thermal model.
+This folder points to a partner repository with a python based thermal modeling tool. To learn more, navigate to:
 
-To build a thermal model using the GUI, run the following command:
-```
-streamlit run thermal_model_gui.py
-```
+https://github.com/henry-e-n/python_thermal_model
+
+or the hosted Streamlit GUI:
+
+https://thermalmodel.streamlit.app/
