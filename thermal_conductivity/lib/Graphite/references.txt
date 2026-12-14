@@ -1,12 +1,11 @@
 Fits:
-1. Graphite_AGOT_data: Data Fit (see references for included data)
-2. Graphite_ExcelNIST5a: ['ExcelNIST5a']
-3. Graphite_a_ExcelNIST5a: ['ExcelNIST5a']
-4. Graphite_brad_ExcelNIST5a: ['ExcelNIST5a']
-5. Graphite_p_ExcelNIST5a: ['ExcelNIST5a']
-6. Graphite_data: Data Fit (see references for included data)
-7. Graphite_POCOAXM5Q_data: Data Fit (see references for included data)
-8. Graphite_2020_Kellaris_2014: Sub-Kelvin Thermal Conductivity and Radioactivity of Some Useful Materials in Low Background Cryogenic Experiments, Kellaris et al., (Journal of Low Temperature Physics Vol. 176 pp. 201–208) 2014
+1. Graphite_data: Data Fit (see references for included data)
+2. Graphite_2020_Kellaris_2014: Sub-Kelvin Thermal Conductivity and Radioactivity of Some Useful Materials in Low Background Cryogenic Experiments, Kellaris et al., (Journal of Low Temperature Physics Vol. 176 pp. 201–208) 2014
+3. Graphite_AGOT_data: Data Fit (see references for included data)
+4. Graphite_POCOAXM5Q_data: Data Fit (see references for included data)
+5. Graphite_a_ExcelNIST5a: ['ExcelNIST5a']
+6. Graphite_brad_ExcelNIST5a: ['ExcelNIST5a']
+7. Graphite_p_ExcelNIST5a: ['ExcelNIST5a']
 
 --------------------------------
 

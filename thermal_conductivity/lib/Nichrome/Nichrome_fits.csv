@@ -1,2 +1,2 @@
 Fit_Name,fit_type,Tlow,Thigh,a,b,c,d
-Nichrome_ExcelNIST5a,polylog,4.0,300.0,-1.5054,1.40318,0.171974,-0.129564
+Nichrome_ExcelNIST5a,polylog,4.0,300.0,-0.129564,0.171974,1.40318,-1.5054
